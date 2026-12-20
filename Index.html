@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<title>Roast Me | Get Playfully Roasted</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{--bg:#0b0f1a;--card:#131a2b;--line:#222c44;--text:#eef1f8;
+    --muted:#8d97b2;--accent:#ff6a3d;--accent2:#ff3d71}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;color:var(--text);
+    font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+    background:radial-gradient(900px 500px at 80% -10%,#2a1633 0%,transparent 60%),
+    radial-gradient(700px 400px at -10% 10%,#1b2a4d 0%,transparent 55%),var(--bg)}
+  header{display:flex;align-items:center;justify-content:space-between;
+    padding:18px 22px;max-width:520px;margin:0 auto}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.3px}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .badge{font-size:.75rem;color:var(--muted);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px}
+  main{max-width:520px;margin:0 auto;padding:10px 22px 40px}
+  h1{font-size:2.1rem;line-height:1.15;margin:18px 0 10px;letter-spacing:-.8px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 26px;line-height:1.55}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.8px;margin:0 0 8px}
+  input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);
+    background:#0e1424;color:var(--text);font-size:1rem;outline:none;margin-bottom:18px}
+  input:focus{border-color:var(--accent)}
+  button{font-family:inherit;cursor:pointer}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .lvl{padding:13px 6px;border-radius:12px;border:1px solid var(--line);
+    background:#0e1424;color:var(--muted);font-size:.9rem;font-weight:600}
+  .lvl small{display:block;font-weight:500;font-size:.7rem;margin-top:2px;opacity:.8}
+  .lvl.on{color:#fff;border-color:transparent;
+    background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .go{width:100%;padding:16px;border:0;border-radius:14px;font-size:1.05rem;
+    font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 10px 30px rgba(255,80,80,.35)}
+  .go:active{transform:scale(.98)}
+  .go[disabled]{opacity:.7}
+  .result{display:none;margin-top:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:22px}
+  .result.show{display:block;animation:up .35s ease}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .tag{font-size:.72rem;font-weight:700;letter-spacing:.9px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:10px}
+  .quote{font-size:1.25rem;line-height:1.55;font-weight:600;margin:0}
+  .actions{display:flex;gap:10px;margin-top:20px}
+  .act{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);
+    background:#0e1424;color:var(--text);font-size:.9rem;font-weight:600}
+  .stats{display:flex;justify-content:center;gap:6px;margin-top:22px;
+    color:var(--muted);font-size:.85rem}
+  .stats b{color:var(--text)}
+  footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 22px 30px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:#fff;color:#111;padding:11px 18px;border-radius:999px;font-weight:600;
+    font-size:.85rem;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Roast<span>Me</span> 🔥</div>
+  <div class="badge">Just for fun</div>
+</header>
+
+<main>
+  <h1>Think you can handle <em>the heat?</em></h1>
+  <p class="sub">Enter your name, pick a spice level and get a savage roast in Hindi. Share it with friends and let them try too.</p>
+
+  <section class="panel">
+    <label for="name">Your name</label>
+    <input id="name" placeholder="e.g. Rahul" maxlength="20" autocomplete="off">
+
+    <label>Spice level</label>
+    <div class="seg">
+      <button class="lvl on" data-l="mild">😏 Mild<small>Light</small></button>
+      <button class="lvl" data-l="medium">🌶️ Medium<small>Spicy</small></button>
+      <button class="lvl" data-l="savage">💀 Savage<small>No mercy</small></button>
+    </div>
+
+    <button class="go" id="go">Roast Me</button>
+  </section>
+
+  <section class="result" id="result">
+    <div class="tag" id="tag"></div>
+    <p class="quote" id="quote"></p>
+    <div class="actions">
+      <button class="act" id="again">🔄 Another</button>
+      <button class="act" id="share">📤 Share</button>
+    </div>
+  </section>
+
+  <div class="stats" id="stats"></div>
+</main>
+
+<footer>All roasts are meant for fun. Nobody is harmed in the making of this app.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const pools = {
+  mild: {
+    obs: [
+      "tum phone haath me pakad ke phone dhundhte ho",
+      "tumhari battery bhi tumse zyada energetic hai",
+      "tum alarm band karke wapas sone me gold medalist ho",
+      "tumhara '5 minute' hamesha ek ghante ka hota hai",
+      "tum Wi-Fi password bhoolne me PhD kar chuke ho",
+      "tumhara 'main nikal gaya' matlab hota hai 'abhi nahane ja raha hu'",
+      "tum fridge baar baar kholte ho, jaise naya khana wahan appear ho jayega",
+      "tum 'kal se pakka' bolne me national champion ho",
+      "tum charger dhundhne me aadha din laga dete ho",
+      "tum 'seen' karke reply bhoolne ke expert ho",
+      "tum 'ek minute' bolke bathroom me ek ghanta bita dete ho",
+      "tumhare phone me 4000 photos hain, aur sab screenshot hain",
+      "tum 'sirf dekh raha hu' bolke 5 cheezein utha lete ho",
+      "tum khana order karne me itna sochte ho ki bhookh khud chali jaati hai",
+      "tum Netflix pe kuch dhundhne me aadha movie nikal dete ho",
+      "tum chashma haath me pakad ke chashma dhundhte ho",
+      "tum subah 7 baje ka alarm lagake 7:40 pe uthte ho",
+      "tum gaane sunne se zyada playlist banane me time lagate ho",
+      "tumhara sabse lamba relationship tumhare bed ke saath hai",
+      "tum paani peene fridge tak jaake wapas bhool jaate ho"
+    ],
+    kick: [
+      "Par koi baat nahi, hum sab ko tumse pyaar hai.",
+      "Tumhe dekh ke lagta hai Monday bhi tumse zyada active hai.",
+      "Agli baar thoda jaldi try karna.",
+      "Waise ye bhi ek talent hai.",
+      "Isse zyada nahi bolunga, tum sensitive ho.",
+      "Chalo, kal se pakka sudhar jaoge. Ya shayad nahi.",
+      "Ye bhi ek lifestyle hai.",
+      "Itna cute roast bhi tumhare liye zyada hai.",
+      "Dil pe mat lena, bas hasna hai.",
+      "Isme tumhari galti nahi, ye talent hai.",
+      "Tumhari ye aadat hi tumhari pehchaan hai.",
+      "Aaj ke liye itna kaafi hai, chai pi lo."
+    ]
+  },
+  medium: {
+    obs: [
+      "tumhare plans WhatsApp group me hi shaheed ho jaate hain",
+      "tumhari 'main aa raha hu' location se hamesha 2 ghante door hoti hai",
+      "tum reels dekhne me itne busy ho ki apni life skip ho gayi",
+      "tumhara ek bug fix hota hai aur 10 naye aa jaate hain",
+      "tum code se zyada Google aur Stack Overflow chalate ho",
+      "tumhari screen time dekh ke phone bhi tumse chhutti maangta hoga",
+      "tum 'bas ek episode' bolke poori raat nikal dete ho",
+      "tumhara saving plan sirf Notes app me zinda hai",
+      "tum gym membership lete ho par gym tumhe pehchanta nahi",
+      "tum group me sabse zyada 'haha' likhte ho par hanste kabhi nahi",
+      "tum 'main busy hu' bolte ho aur 3 ghante se Instagram scroll kar rahe ho",
+      "tumhari diet Monday se start hoti hai, aur Monday kabhi aata hi nahi",
+      "tum 'ab sach me padhunga' bolke ek hi page 40 baar kholte ho",
+      "tumhari typing speed sirf complain karte waqt tez hoti hai",
+      "tum online class me camera off karke bhi so jaate ho",
+      "tumhare saare plans 'dekhte hain' ke baad gayab ho jaate hain",
+      "tum 'last time' bolke har baar wahi galti dohrate ho",
+      "tum ghar me 20 charger rakhte ho par koi chalta nahi",
+      "tumhare phone me 50 apps hain aur use sirf 3 karte ho",
+      "tum 'main time pe pahunchunga' bolke ghar se nikalne me hi late ho jaate ho"
+    ],
+    kick: [
+      "Mirror bhi tumse seedhi baat karne se darta hoga.",
+      "Itna talent sirf mehnat se nahi aata, ye natural hai.",
+      "Self-improvement ka plan kal subah 6 baje start hoga, hai na?",
+      "Ye sunke bhi tum story pe daal doge, mujhe pata hai.",
+      "Tumhari consistency sirf late aane me dikhti hai.",
+      "Ab ye mat kehna ki main sach bol raha hu.",
+      "Ek din sab badal jayega, bas wo din aaj nahi hai.",
+      "Tumhe dekh ke motivational speakers ne retire le liya.",
+      "Ye roast nahi, ek gentle reminder hai.",
+      "Itna confidence aur kahan se laate ho?",
+      "Chinta mat karo, aise log hi viral hote hain.",
+      "Tumhari taarif me bhi mujhe roast hi nikalta hai."
+    ]
+  },
+  savage: {
+    obs: [
+      "tumhara code bhi tumse zyada confident hai, aur wo bhi crash hota hai",
+      "tumhari productivity itni low hai ki loading bar bhi sharma jaye",
+      "tum wo project ho jo 90% pe ruk jaata hai, hamesha",
+      "tumhari to-do list aur tum, dono kabhi complete nahi hote",
+      "tumhare sapne bade hain, bas tumhari neend unse bhi badi hai",
+      "tumhare Wi-Fi ki speed bhi tumhari planning se tez hai",
+      "tumhari life me sabse stable cheez tumhara 'low battery' warning hai",
+      "tumhara motivation ek free trial tha jo expire ho gaya",
+      "tum itne late ho ki tumhara 'good morning' raat ko aata hai",
+      "tumhare ideas bahut hain, execution ka kuch pata nahi",
+      "tumhara 'main change ho gaya hu' ka update ab tak pending hai",
+      "tumhari planning itni strong hai ki execution ko darr lagta hai",
+      "tum itne chill ho ki tumhari deadline bhi tumse darti hai",
+      "tumhare excuses ka itna bada collection hai ki museum khul sakta hai",
+      "tumhari success story ka draft abhi bhi Notes me hi hai",
+      "tumhari motivation itni weak hai ki Monday bhi ise hara deta hai",
+      "tum ek din me nahi bane, aur is speed se banoge bhi nahi",
+      "tumhari to-do list me 'to-do list banana' bhi pending hai",
+      "tumhare liye 'try karna' hi sabse bada kaam hai",
+      "tum jab bhi 'ab serious ho jaunga' bolte ho, universe hans padta hai"
+    ],
+    kick: [
+      "Ab thoda ro lo, phir kaam pe lag jao.",
+      "Ye roast nahi, tumhari life ka status report hai.",
+      "Isko screenshot karke rakh lo, yaad dilane ke kaam aayega.",
+      "Sach kadwa hota hai, tumhare code ke bugs jaisa.",
+      "Bura mat maanna, main bas jo dikha wahi bola.",
+      "Rest in peace, tumhari productivity.",
+      "Mazaak tha, bas thoda zyada sach tha.",
+      "Tumhe roast karne me mujhe mehnat bhi nahi karni padi.",
+      "Ye sunke bhi tum kal se start karoge, pata hai.",
+      "Ro mat, band karo aur kaam pe lag jao.",
+      "Tumhare fan bhi tumhe unfollow kar denge.",
+      "Isse accept karo aur aage badho."
+    ]
+  }
+};
+const openers = ["{n}, ", "Suno {n}, ", "Arre {n}, ", "Oye {n}, ", "{n} bhai, "];
+const labels = {mild:"Mild roast", medium:"Medium roast", savage:"Savage roast"};
+const $ = id => document.getElementById(id);
+
+function bag(arr){
+  let q = [];
+  return () => {
+    if (!q.length) {
+      q = arr.slice();
+      for (let i = q.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [q[i], q[j]] = [q[j], q[i]];
+      }
+    }
+    return q.pop();
+  };
+}
+const bags = {};
+for (const l in pools) bags[l] = { obs: bag(pools[l].obs), kick: bag(pools[l].kick) };
+const openBag = bag(openers);
+const formatBag = bag([0, 1, 2]);
+
+let level = "mild", last = "", total = 0;
+try { total = Number(localStorage.getItem("roasts")) || 0; } catch(e){}
+
+function makeRoast(name){
+  const b = bags[level];
+  const open = openBag().split("{n}").join(name);
+  if (formatBag() === 1) return open + "pehli baat, " + b.obs() + ". Doosri baat, " + b.obs() + ".";
+  return open + b.obs() + ". " + b.kick();
+}
+
+function renderStats(){
+  $("stats").innerHTML = total ? "🔥 <b>" + total + "</b> roasts served on this device" : "";
+}
+renderStats();
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+document.querySelectorAll(".lvl").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".lvl").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); level = b.dataset.l;
+});
+
+function roast(){
+  const name = $("name").value.trim() || "Dost";
+  last = makeRoast(name);
+  const btn = $("go");
+  btn.disabled = true; btn.textContent = "Cooking up a roast...";
+  setTimeout(() => {
+    $("tag").textContent = labels[level];
+    $("quote").textContent = last;
+    const res = $("result");
+    res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
+    btn.disabled = false; btn.textContent = "Roast Me";
+    total++; try { localStorage.setItem("roasts", total); } catch(e){}
+    renderStats();
+    res.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }, 700);
+}
+$("go").onclick = roast;
+$("again").onclick = roast;
+
+$("share").onclick = async () => {
+  const text = "\"" + last + "\"\n\nGet roasted too: " + location.href;
+  try {
+    if (navigator.share) await navigator.share({text});
+    else { await navigator.clipboard.writeText(text); toast("Copied to clipboard"); }
+  } catch(e){}
+};
+</script>
+</body>
+</html>
